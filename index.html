@@ -3,11 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Internship Field Guide</title>
-<meta name="description" content="A guide to local businesses taking high school interns, built by students for students.">
-
-<!-- Keep this line while the site is unfinished. It tells search engines not to list you. -->
-<meta name="robots" content="noindex, nofollow">
+<title>Where They Started</title>
+<meta name="description" content="Local people tell students how they actually got to the job they have now.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,564 +12,264 @@
 
 <style>
 :root{
-  --paper:#F2F4F1;
-  --paper-2:#E8ECE7;
-  --card:#FBFCFA;
-  --ink:#16221E;
-  --ink-2:#5A6A63;
-  --line:#C9D3CC;
-  --signal:#1B47C4;
-  --signal-soft:#DDE4FB;
-  --gold-bg:#F2E7C6;
-  --gold-ink:#7A5B0A;
-  --radius:3px;
+  --bg:#EDEFF5; --card:#FFF; --ink:#16182B; --ink-2:#5B6076;
+  --line:#D2D7E4; --violet:#4B35C4; --violet-soft:#E2DDF8;
+  --amber:#D97A16; --amber-soft:#FBE8D2; --r:4px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font-family:"Newsreader",Georgia,serif;font-size:17px;line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-}
-h1,h2,h3,.sans{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:-.02em}
-a{color:var(--signal)}
-:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
-.wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Newsreader",Georgia,serif;font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.sans{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;letter-spacing:-.025em;font-weight:700}
+a{color:var(--violet)}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+img{max-width:100%;display:block}
 
-/* draft banner */
-#draftbar{background:var(--ink);color:#EDF2EE;font-family:"Bricolage Grotesque",sans-serif;
-  font-size:14px;padding:9px 22px;text-align:center}
-#draftbar b{color:#F2E7C6}
-
-/* header */
-.masthead{border-bottom:1px solid var(--line);background:var(--paper)}
-.masthead .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
-.mark{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;letter-spacing:-.03em}
+.masthead{border-bottom:1px solid var(--line)}
+.masthead .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:18px 22px;flex-wrap:wrap}
+.mark{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;text-decoration:none;color:var(--ink)}
 .mark span{display:block;font-family:"Newsreader",serif;font-weight:400;font-size:13px;color:var(--ink-2);letter-spacing:0}
-.nav{display:flex;gap:20px;font-family:"Bricolage Grotesque",sans-serif;font-size:14.5px;font-weight:500}
-.nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
-.nav a:hover{border-bottom-color:var(--signal);color:var(--signal)}
+.nav{display:flex;gap:18px;font-family:"Bricolage Grotesque",sans-serif;font-size:14.5px;font-weight:500}
+.nav a{color:var(--ink);text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
+.nav a:hover{color:var(--violet);border-bottom-color:var(--violet)}
 
-/* hero */
-.hero{padding:58px 0 34px;border-bottom:1px solid var(--line)}
-.hero h1{font-size:clamp(38px,7vw,68px);line-height:.98;margin:0 0 18px;max-width:14ch;font-weight:800}
-.hero p{margin:0 0 30px;max-width:56ch;font-size:19px;color:var(--ink-2)}
+.hero{border-bottom:1px solid var(--line);padding:50px 0 42px}
+.herogrid{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,58px);line-height:1;margin:0 0 16px;font-weight:800;max-width:15ch}
+.lede{font-size:19px;color:var(--ink-2);margin:0 0 24px;max-width:50ch}
+.wheelbox{text-align:center}
+.wheel{position:relative;width:min(290px,76vw);height:min(290px,76vw);margin:0 auto}
+.disc{position:absolute;inset:0;border-radius:50%;border:3px solid var(--ink);
+  transition:transform 4.2s cubic-bezier(.17,.67,.21,1)}
+.labels{position:absolute;inset:0;pointer-events:none}
+.labels span{position:absolute;left:50%;top:50%;font-family:"Bricolage Grotesque",sans-serif;
+  font-size:12px;font-weight:600;color:#fff;white-space:nowrap;transform-origin:0 0}
+.pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;
+  border-left:11px solid transparent;border-right:11px solid transparent;border-top:18px solid var(--ink);z-index:2}
+.hubbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:76px;height:76px;border-radius:50%;border:3px solid var(--ink);background:var(--card);
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink);z-index:3}
+.hubbtn:hover{background:var(--violet);color:#fff;border-color:var(--violet)}
+.hubbtn:disabled{opacity:.6;cursor:default}
+.wheelhint{margin:14px 0 0;font-size:15px;color:var(--ink-2)}
 
-/* search + filters */
-.searchrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-input[type=search]{
-  font-family:"Newsreader",serif;font-size:17px;padding:11px 14px;min-width:280px;flex:1 1 280px;
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);color:var(--ink)}
-input[type=search]::placeholder{color:#93A29B}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
-.chip{
-  font-family:"Bricolage Grotesque",sans-serif;font-size:13.5px;font-weight:500;
-  background:transparent;border:1px solid var(--line);color:var(--ink);
-  padding:6px 12px;border-radius:100px;cursor:pointer}
-.chip:hover{border-color:var(--signal);color:var(--signal)}
-.chip[aria-pressed=true]{background:var(--signal);border-color:var(--signal);color:#fff}
-.toggles{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
-.count{font-size:15px;color:var(--ink-2);margin-top:18px}
-.count button{background:none;border:0;color:var(--signal);font:inherit;cursor:pointer;text-decoration:underline;padding:0}
+.backdrop{position:fixed;inset:0;background:rgba(22,24,43,.55);display:flex;align-items:center;
+  justify-content:center;padding:22px;z-index:50}
+.modal{background:var(--card);border-radius:var(--r);max-width:430px;width:100%;overflow:hidden;
+  border:1px solid var(--line);text-align:left}
+.modal .shot{aspect-ratio:16/9;background:var(--violet-soft);display:flex;align-items:center;
+  justify-content:center;color:var(--violet);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:30px}
+.modal .shot img{width:100%;height:100%;object-fit:cover}
+.modal .inner{padding:22px}
+.modal h3{margin:0 0 3px;font-size:22px}
+.modal .role{margin:0 0 10px;color:var(--ink-2);font-size:15.5px}
+.modal p.hook{margin:0 0 18px;font-size:16px}
+.modalbtns{display:flex;gap:9px;flex-wrap:wrap}
 
-/* sections */
+.filters{padding:24px 0;border-bottom:1px solid var(--line)}
+.flabel{font-family:"Bricolage Grotesque",sans-serif;font-size:12.5px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.07em;color:var(--ink-2);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.chip{font-family:"Bricolage Grotesque",sans-serif;font-size:13.5px;font-weight:500;background:var(--card);
+  border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:99px;cursor:pointer}
+.chip:hover{border-color:var(--violet);color:var(--violet)}
+.chip[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
+.count{font-size:15px;color:var(--ink-2);margin:4px 0 0}
+.count button{background:none;border:0;color:var(--violet);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:32px 0 20px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;text-decoration:none;color:inherit;display:block}
+.pcard:hover{border-color:var(--ink)}
+.shot{aspect-ratio:16/9;background:var(--violet-soft);display:flex;align-items:center;justify-content:center;
+  color:var(--violet);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:26px}
+.shot img{width:100%;height:100%;object-fit:cover}
+.pbody{padding:18px}
+.pcard h3{font-size:19px;margin:0 0 2px}
+.prole{font-size:15px;color:var(--ink-2);margin:0 0 10px}
+.phook{font-size:15.5px;margin:0 0 12px}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.bdg{font-family:"Bricolage Grotesque",sans-serif;font-size:12px;font-weight:500;
+  border:1px solid var(--line);padding:3px 9px;border-radius:99px;color:var(--ink-2)}
+.bdg.path{background:var(--amber-soft);border-color:#EFCFA6;color:#8A4C0B}
+
+.back{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:14.5px;
+  text-decoration:none;display:inline-block;margin:26px 0 16px}
+.banner{aspect-ratio:21/9;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);
+  background:var(--violet-soft);margin-bottom:26px;display:flex;align-items:center;justify-content:center;
+  color:var(--violet);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:36px}
+.banner img{width:100%;height:100%;object-fit:cover}
+.phead h1{font-size:clamp(28px,5vw,44px);margin:0 0 4px;line-height:1.05}
+.phead .role{margin:0 0 10px;color:var(--ink-2);font-size:17px}
+.phead{margin-bottom:28px}
+.cols{display:grid;grid-template-columns:1.45fr .85fr;gap:40px;align-items:start}
+.body h2{font-size:22px;margin:0 0 12px}
+.body p{margin:0 0 22px;max-width:66ch}
+.pull{border-left:3px solid var(--violet);background:var(--violet-soft);padding:16px 20px;
+  border-radius:0 var(--r) var(--r) 0;font-size:18px;font-style:italic;margin:0 0 28px}
+.pull cite{display:block;font-style:normal;font-size:14px;color:var(--ink-2);margin-top:8px;
+  font-family:"Bricolage Grotesque",sans-serif}
+.route{list-style:none;margin:0 0 28px;padding:0;position:relative}
+.route:before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.route li{position:relative;padding:0 0 22px 32px}
+.route li:before{content:"";position:absolute;left:2px;top:7px;width:14px;height:14px;border-radius:50%;
+  background:var(--card);border:3px solid var(--violet)}
+.route b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:16px}
+.route .yr{font-family:"Bricolage Grotesque",sans-serif;font-size:12.5px;color:var(--amber);font-weight:600}
+.route small{display:block;color:var(--ink-2);font-size:15px;margin-top:2px}
+details.tx{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px}
+details.tx summary{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:16px;cursor:pointer}
+details.tx[open] summary{margin-bottom:14px}
+.qa{margin:0 0 18px}
+.qa b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:15.5px;margin-bottom:3px}
+.qa p{margin:0;max-width:68ch}
+.side{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.side h3{font-size:14px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-2);margin:0 0 8px}
+.side p{margin:0 0 18px;font-size:16px}
+.side p:last-child{margin-bottom:0}
+
 section{padding:46px 0}
-.sechead{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:26px}
+.sechead{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:24px}
 .sechead h2{font-size:26px;margin:0}
-.sechead p{margin:0;color:var(--ink-2);font-size:15.5px}
-
-/* entries */
-.entry{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px}
-.entry.open{border-color:var(--ink)}
-.entry-btn{
-  width:100%;text-align:left;background:none;border:0;cursor:pointer;padding:20px 22px;
-  display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:start;font:inherit;color:inherit}
-.entry-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:21px;letter-spacing:-.02em;margin:0 0 4px}
-.entry-blurb{margin:0;color:var(--ink-2);font-size:16px;max-width:60ch}
-.facts{text-align:right;font-family:"Bricolage Grotesque",sans-serif;font-size:13.5px;color:var(--ink-2);white-space:nowrap;line-height:1.5}
-.marks{display:flex;flex-wrap:wrap;gap:6px;padding:0 22px 18px}
-.mk{font-family:"Bricolage Grotesque",sans-serif;font-size:12.5px;font-weight:500;
-  border:1px solid var(--line);color:var(--ink-2);padding:3px 9px;border-radius:100px}
-.mk.paid{background:var(--gold-bg);border-color:#E0CFA0;color:var(--gold-ink)}
-.mk.sample{background:var(--paper-2);border-style:dashed}
-.panel{display:none;border-top:1px solid var(--line);padding:24px 22px 26px}
-.entry.open .panel{display:block}
-.panel h4{font-family:"Bricolage Grotesque",sans-serif;font-size:14px;font-weight:700;margin:0 0 6px;color:var(--ink)}
-.panel p{margin:0 0 20px;max-width:70ch}
-.videoframe{position:relative;padding-bottom:56.25%;height:0;margin:0 0 22px;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius)}
-.videoframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:var(--radius)}
-.videoempty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
-  color:var(--ink-2);font-family:"Bricolage Grotesque",sans-serif;font-size:14px;padding:20px}
-.skills{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:7px}
-.skills li{border-left:2px solid var(--signal);padding:2px 10px;font-size:15px;background:var(--signal-soft)}
-.quote{border-left:2px solid var(--line);padding:2px 0 2px 16px;margin:0 0 14px;font-style:italic;max-width:64ch}
-.quote cite{display:block;font-style:normal;font-size:14px;color:var(--ink-2);margin-top:5px;font-family:"Bricolage Grotesque",sans-serif}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.btn{font-family:"Bricolage Grotesque",sans-serif;font-size:14.5px;font-weight:600;padding:10px 16px;
-  border-radius:var(--radius);border:1px solid var(--signal);background:var(--signal);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
-.btn.ghost{background:transparent;color:var(--signal)}
-.btn:hover{background:#12379E;border-color:#12379E;color:#fff}
-.contactbox{background:var(--paper-2);border:1px solid var(--line);padding:14px 16px;border-radius:var(--radius);margin:0 0 20px;font-size:15.5px}
-.contactbox strong{font-family:"Bricolage Grotesque",sans-serif}
-
-/* quiz */
-.quiz{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px}
-.q{margin-bottom:22px}
-.q p{margin:0 0 10px;font-weight:600}
-.quizresult{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
-.quizresult ol{margin:10px 0 0;padding-left:20px}
-.quizresult a{font-family:"Bricolage Grotesque",sans-serif;font-weight:600}
-
-/* business pitch */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
-.ask{margin:0;padding-left:20px}
-.ask li{margin-bottom:7px}
-
-/* numbers */
-.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.btn{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:14.5px;padding:10px 16px;
+  border-radius:var(--r);background:var(--violet);color:#fff;border:1px solid var(--violet);
+  text-decoration:none;display:inline-block;cursor:pointer}
+.btn:hover{background:#3A26A6;border-color:#3A26A6;color:#fff}
+.btn.ghost{background:transparent;color:var(--violet)}
+.btn.ghost:hover{background:var(--violet-soft);color:var(--violet);border-color:var(--violet)}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:24px}
 .numbers div{background:var(--card);padding:18px 16px}
 .numbers b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:30px;font-weight:800;line-height:1}
 .numbers span{font-size:14.5px;color:var(--ink-2)}
+.empty{background:var(--card);border:1px dashed var(--line);padding:32px;text-align:center;
+  color:var(--ink-2);border-radius:var(--r)}
+footer{border-top:1px solid var(--line);padding:30px 0 56px;color:var(--ink-2);font-size:15px}
+footer p{max-width:72ch;margin:0 0 10px}
 
-footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--ink-2);font-size:15px}
-footer p{max-width:70ch;margin:0 0 12px}
-
-.empty{background:var(--card);border:1px dashed var(--line);padding:30px 24px;border-radius:var(--radius);text-align:center;color:var(--ink-2)}
-
-@media (max-width:720px){
-  .entry-btn{grid-template-columns:1fr}
-  .facts{text-align:left}
-  .two{grid-template-columns:1fr;gap:26px}
-  .numbers{grid-template-columns:1fr 1fr}
-  .hero{padding:40px 0 28px}
+@media (max-width:860px){
+  .herogrid{grid-template-columns:1fr;gap:32px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .cols{grid-template-columns:1fr;gap:28px}
+  .numbers{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:540px){ .grid{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .disc{transition:none} }
 </style>
 </head>
 <body>
 
-<div id="draftbar"></div>
-
 <header class="masthead">
   <div class="wrap">
-    <div class="mark" id="mark"></div>
+    <a class="mark" href="#" id="mark"></a>
     <nav class="nav">
-      <a href="#browse">Browse</a>
-      <a href="#match">Find a match</a>
-      <a href="#business">For businesses</a>
-      <a href="#about">About</a>
+      <a href="#">Stories</a>
+      <a href="#/about">About</a>
     </nav>
   </div>
 </header>
 
-<div class="hero">
-  <div class="wrap">
-    <h1 id="heroTitle"></h1>
-    <p id="heroSub"></p>
-    <div class="searchrow">
-      <input type="search" id="search" placeholder="Search a business, a role, or a skill" aria-label="Search internships">
-    </div>
-    <div class="chips" id="industryChips" role="group" aria-label="Filter by industry"></div>
-    <div class="toggles" id="toggleChips" role="group" aria-label="Filter by conditions"></div>
-    <p class="count" id="count"></p>
-  </div>
-</div>
-
-<main class="wrap">
-
-  <section id="browse">
-    <div class="sechead">
-      <h2>Places taking interns</h2>
-      <p>Open an entry to see the video, the work, and how to reach out.</p>
-    </div>
-    <div id="list"></div>
-  </section>
-
-  <section id="match">
-    <div class="sechead">
-      <h2>Not sure where to start?</h2>
-      <p>Four questions, then we point you at a few entries.</p>
-    </div>
-    <div class="quiz">
-      <div id="quizQs"></div>
-      <button class="btn" id="quizGo">Show my matches</button>
-      <div class="quizresult" id="quizOut" hidden></div>
-    </div>
-  </section>
-
-  <section id="business">
-    <div class="sechead">
-      <h2>For businesses</h2>
-      <p>What we ask, and what we do with it.</p>
-    </div>
-    <div class="two">
-      <div>
-        <p>We are students in the internship class at <span class="orgname"></span>. We collect internship openings from businesses nearby so the next group of students can find them in one place instead of cold-emailing strangers.</p>
-        <p>Filling out the form takes about six minutes. You can record the optional video on your phone.</p>
-        <p><a class="btn" id="formLink" href="#">Open the business form</a></p>
-      </div>
-      <div>
-        <h4 class="sans">What we ask you</h4>
-        <ol class="ask">
-          <li>What the intern would actually do on a normal day</li>
-          <li>Hours per week, and which seasons you can host</li>
-          <li>Paid or unpaid, and the rate if paid</li>
-          <li>Skills or software a student should already have</li>
-          <li>Whether a student can get to you without a car</li>
-          <li>A short video introducing yourself, if you want one</li>
-          <li>Written permission to publish what you send us</li>
-        </ol>
-        <p style="font-size:15px;color:var(--ink-2)">We only publish a direct contact when a business checks the box allowing it. Otherwise students go through us and we make the introduction.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="sechead">
-      <h2>About this project</h2>
-      <p>Who made it and where the numbers stand.</p>
-    </div>
-    <div class="numbers" id="numbers"></div>
-  </section>
-
-</main>
+<div id="app"></div>
+<div id="modalhost"></div>
 
 <footer>
   <div class="wrap">
     <p id="credit"></p>
-    <p>Businesses listed here gave written permission before being published. If you are listed and want your entry changed or removed, email us and we will take it down the same day.</p>
-    <p>Student reviews are written by students who interned at these businesses. They are opinions, not endorsements by the school.</p>
+    <p>Everyone featured gave written permission to publish their name, photo and interview. If you are featured and want anything changed or taken down, email us and we will do it the same day.</p>
   </div>
 </footer>
 
 <script>
 /* ============================================================
-   1. SETTINGS — edit these first
+   1. SETTINGS
    ============================================================ */
 const SITE = {
-  name: "Internship Field Guide",
-  tagline: "Built by students in the internship class",
+  name: "Where They Started",
+  tagline: "Career stories from around Boulder Valley",
   org: "Monarch High School",
-  heroTitle: "Internships you can actually get to after 7th period.",
-  heroSub: "Local businesses that told us, in writing, that they want a high school intern. What the job really is, how many hours, whether it pays, and who to talk to.",
-  projectEmail: "yourteam@example.com",     // the shared email you make for this project
-  businessFormUrl: "#",                     // paste your Google Form link here
-  credits: "Made by Cale Govert, Calvin Kwait, and Tyler O'Rourke.",
-  lastUpdated: "not published yet"
+  mission: "Create a resource for students to inspire themselves and learn more about careers they may be interested in.",
+  heroTitle: "Nobody's path was a straight line.",
+  heroLede: "Local people tell you what they actually do and how they got there. Spin the wheel, or browse everyone below.",
+  email: "bvsdbusinesses@gmail.com",
+  credits: "A Career Development Project by Cale Govert, Calvin Kwait and Tyler O'Rourke.",
+  goalStudents: 500
 };
 
-// Set to false ONLY when you are ready for the public to see it.
-const DRAFT_MODE = true;
-
 /* ============================================================
-   2. YOUR DATA — one object per business
-   Delete the samples once real ones come in.
+   2. YOUR DATA — one object per person
+   image: "filename.jpg" after you upload it, or "" for a colored block
+   transcript: as many question/answer pairs as you want
    ============================================================ */
-const INDUSTRIES = ["Recreation","Finance","Health","Retail","Trades","Nonprofit","Tech","Food"];
+const FIELDS = ["Trades","Healthcare","Business","Creative","Tech","Public Service","Food","Science"];
+const PATHS  = ["4-year degree","2-year or trade school","Apprenticeship","No degree","Military","Self-taught"];
 
-const BUSINESSES = [
+const PEOPLE = [
   {
-    id:"sample1", sample:true,
-    name:"Placeholder Pickleball Club",
-    industry:"Recreation",
-    blurb:"Six indoor courts, a pro shop, and a league night that needs running.",
-    doing:"You run the front desk during league nights, check members in, restring paddles, and post clips to the club's social accounts. By mid-season you would be writing the weekly league email yourself.",
-    skills:["Customer service","Instagram/TikTok","Basic scheduling"],
-    paid:true, rate:"$15/hr",
-    hours:"8-12 hrs/week",
-    seasons:["Summer","School year"],
-    transit:true,
-    address:"100 Example St, Louisville, CO",
-    videoId:"",
-    contactPublic:false, contactName:"", contactRole:"", contactEmail:"",
-    reviews:[{student:"Sample student", year:"Class of 2025", text:"Loud, busy, and you are never sitting still. I learned how to talk to adults without freezing up."}]
+    id:"sample-electrician",
+    name:"Sample Name", role:"Master Electrician", org:"Placeholder Electric",
+    field:"Trades", pathType:"Apprenticeship",
+    image:"",
+    hook:"Got paid to learn, finished with zero debt, runs a six-person crew at 29.",
+    summary:"Replace this with two or three paragraphs introducing the person and what they do. Keep it concrete. Students stop reading the moment it turns into a lecture.",
+    advice:"Replace with the one thing they would tell a high schooler. Short and blunt.",
+    required:"High school diploma or GED, then a registered apprenticeship.",
+    firstStep:"Ask a local electrical contractor whether they take apprentices, or look up the IBEW local.",
+    path:[
+      {yr:"Senior year", label:"Took a construction elective", detail:"The only class he liked."},
+      {yr:"Age 18", label:"Started a 5-year apprenticeship", detail:"Paid from day one, classes two nights a week."},
+      {yr:"Age 23", label:"Passed the journeyman exam", detail:"Pay roughly doubled."},
+      {yr:"Age 27", label:"Master license, then crew lead", detail:"Hires apprentices himself now."}
+    ],
+    transcript:[
+      {q:"What do you actually do on a normal Tuesday?", a:"Paste their answer here, lightly cleaned up. Leave the voice alone."},
+      {q:"Walk me from high school to now.", a:"Their answer."},
+      {q:"What would you tell a senior who is interested?", a:"Their answer."}
+    ]
   },
   {
-    id:"sample2", sample:true,
-    name:"Placeholder Community Bank",
-    industry:"Finance",
-    blurb:"A branch that wants help with small-business outreach and file work.",
-    doing:"Shadowing a personal banker two mornings a week, then building the spreadsheet that tracks which local businesses have been contacted. Some filing. Real exposure to how a loan actually gets approved.",
-    skills:["Excel or Google Sheets","Professional dress","Discretion with private info"],
-    paid:true, rate:"$17/hr",
-    hours:"6-10 hrs/week",
-    seasons:["Summer"],
-    transit:true,
-    address:"200 Example Ave, Lafayette, CO",
-    videoId:"",
-    contactPublic:true, contactName:"Sample Name", contactRole:"Branch Manager", contactEmail:"sample@example.com",
-    reviews:[]
+    id:"sample-nurse",
+    name:"Sample Name", role:"ICU Nurse", org:"Placeholder Medical Center",
+    field:"Healthcare", pathType:"4-year degree",
+    image:"",
+    hook:"Wanted to be a doctor, found out she liked the bedside part better.",
+    summary:"Replace with their introduction.",
+    advice:"Replace with their advice.",
+    required:"A nursing degree (ADN or BSN) and a passing NCLEX score.",
+    firstStep:"Ask a hospital about student volunteer programs, or shadow for a day.",
+    path:[
+      {yr:"High school", label:"Volunteered at a front desk", detail:"Mostly filing. Still counted."},
+      {yr:"Years 1-4", label:"BSN at a state school", detail:"Clinicals started sophomore year."},
+      {yr:"Year 5", label:"Passed the NCLEX, started med-surg", detail:"Calls the first year the hardest."},
+      {yr:"Year 8", label:"Moved to the ICU", detail:"Required extra certification."}
+    ],
+    transcript:[
+      {q:"What do you actually do on a normal Tuesday?", a:"Their answer."},
+      {q:"What did you think this job was before you had it?", a:"Their answer."}
+    ]
   },
   {
-    id:"sample3", sample:true,
-    name:"Placeholder Physical Therapy",
-    industry:"Health",
-    blurb:"Clinic that takes one intern per semester, aimed at pre-health students.",
-    doing:"Resetting treatment rooms, greeting patients, and observing sessions when the patient agrees. You will not touch patients. You will see whether you actually like a clinic before you pick a college major.",
-    skills:["Reliability","Comfort around injuries","HIPAA training (they provide it)"],
-    paid:false, rate:"",
-    hours:"4-6 hrs/week",
-    seasons:["School year"],
-    transit:false,
-    address:"300 Example Rd, Superior, CO",
-    videoId:"",
-    contactPublic:false, contactName:"", contactRole:"", contactEmail:"",
-    reviews:[{student:"Sample student", year:"Class of 2026", text:"Unpaid, so I only did four hours a week, but the observation hours went straight onto my college application."}]
+    id:"sample-owner",
+    name:"Sample Name", role:"Owner", org:"Placeholder Coffee",
+    field:"Business", pathType:"No degree",
+    image:"",
+    hook:"Left college at 19, worked for someone else for six years, opened at 28.",
+    summary:"Replace with their introduction.",
+    advice:"Replace with their advice.",
+    required:"Nothing formal. A lender will want a plan and some track record.",
+    firstStep:"Get a job at a place you admire and pay attention to the boring parts.",
+    path:[
+      {yr:"Age 19", label:"Left college after three semesters", detail:"Would do it again, but sooner."},
+      {yr:"Age 20-26", label:"Barista, manager, then GM", detail:"Learned payroll on someone else's dime."},
+      {yr:"Age 27", label:"Wrote a plan, got an SBA loan", detail:"Turned down twice first."},
+      {yr:"Age 28", label:"Opened the shop", detail:"Profitable in year three."}
+    ],
+    transcript:[
+      {q:"Walk me from high school to now.", a:"Their answer."},
+      {q:"If you started over, what would you skip?", a:"Their answer."}
+    ]
   }
 ];
 
 /* ============================================================
-   3. SITE CODE — you should not need to touch anything below
-   ============================================================ */
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-// header + hero text
-document.title = SITE.name;
-$("#mark").innerHTML = esc(SITE.name) + "<span>" + esc(SITE.tagline) + "</span>";
-$("#heroTitle").textContent = SITE.heroTitle;
-$("#heroSub").textContent = SITE.heroSub;
-$("#credit").textContent = SITE.credits + " Questions or corrections: " + SITE.projectEmail;
-$("#formLink").href = SITE.businessFormUrl;
-document.querySelectorAll(".orgname").forEach(e => e.textContent = SITE.org);
-$("#draftbar").style.display = DRAFT_MODE ? "block" : "none";
-$("#draftbar").innerHTML = "<b>Draft.</b> Not shared publicly yet. Set DRAFT_MODE to false when you are ready.";
-
-// filter state
-const state = { q:"", industries:new Set(), paid:false, transit:false, season:null };
-
-const TOGGLES = [
-  {key:"paid",    label:"Paid only"},
-  {key:"transit", label:"No car needed"},
-  {key:"summer",  label:"Summer"},
-  {key:"school",  label:"School year"}
-];
-
-function buildChips(){
-  const ind = $("#industryChips");
-  INDUSTRIES.forEach(name => {
-    const b = document.createElement("button");
-    b.className = "chip"; b.type = "button"; b.textContent = name;
-    b.setAttribute("aria-pressed","false");
-    b.onclick = () => {
-      state.industries.has(name) ? state.industries.delete(name) : state.industries.add(name);
-      b.setAttribute("aria-pressed", state.industries.has(name));
-      render();
-    };
-    ind.appendChild(b);
-  });
-  const tg = $("#toggleChips");
-  TOGGLES.forEach(t => {
-    const b = document.createElement("button");
-    b.className = "chip"; b.type = "button"; b.textContent = t.label;
-    b.setAttribute("aria-pressed","false");
-    b.onclick = () => {
-      if (t.key === "paid" || t.key === "transit") {
-        state[t.key] = !state[t.key];
-        b.setAttribute("aria-pressed", state[t.key]);
-      } else {
-        const want = t.key === "summer" ? "Summer" : "School year";
-        state.season = state.season === want ? null : want;
-        tg.querySelectorAll(".chip").forEach((c,i) => {
-          if (i > 1) c.setAttribute("aria-pressed", TOGGLES[i].label === state.season ||
-            (state.season === "Summer" && TOGGLES[i].key === "summer") ||
-            (state.season === "School year" && TOGGLES[i].key === "school"));
-        });
-      }
-      render();
-    };
-    tg.appendChild(b);
-  });
-}
-
-function matches(b){
-  if (state.industries.size && !state.industries.has(b.industry)) return false;
-  if (state.paid && !b.paid) return false;
-  if (state.transit && !b.transit) return false;
-  if (state.season && !b.seasons.includes(state.season)) return false;
-  if (state.q){
-    const hay = [b.name, b.blurb, b.doing, b.industry, b.skills.join(" ")].join(" ").toLowerCase();
-    if (!hay.includes(state.q.toLowerCase())) return false;
-  }
-  return true;
-}
-
-function mapUrl(addr){
-  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr);
-}
-
-function introLink(b){
-  const subject = "Internship interest: " + b.name;
-  const body = "Hi,\n\nI am a student at " + SITE.org + " and I found " + b.name +
-    " on the internship guide. I would like an introduction.\n\nMy name:\nMy grade:\nWhy this one interests me:\nDays I am free:\n\nThank you.";
-  return "mailto:" + SITE.projectEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-}
-
-function entryHTML(b){
-  const marks = [
-    b.paid ? `<span class="mk paid">Paid${b.rate ? " " + esc(b.rate) : ""}</span>` : `<span class="mk">Unpaid</span>`,
-    `<span class="mk">${esc(b.industry)}</span>`,
-    b.transit ? `<span class="mk">Reachable without a car</span>` : `<span class="mk">Car or ride needed</span>`,
-    ...b.seasons.map(s => `<span class="mk">${esc(s)}</span>`),
-    b.sample ? `<span class="mk sample">Sample entry</span>` : ""
-  ].join("");
-
-  const video = b.videoId
-    ? `<div class="videoframe"><iframe src="https://www.youtube.com/embed/${esc(b.videoId)}" title="Message from ${esc(b.name)}" allowfullscreen loading="lazy"></iframe></div>`
-    : `<div class="videoframe"><div class="videoempty">No video yet. Add the YouTube ID to videoId to show one here.</div></div>`;
-
-  const contact = b.contactPublic && b.contactEmail
-    ? `<div class="contactbox"><strong>${esc(b.contactName)}</strong>, ${esc(b.contactRole)} &middot; <a href="mailto:${esc(b.contactEmail)}">${esc(b.contactEmail)}</a><br>
-       <span style="font-size:14px;color:var(--ink-2)">This business asked us to publish their contact. Email them directly.</span></div>`
-    : `<div class="contactbox">This business asked us not to publish their email. Use the button below and we will pass your message along.</div>`;
-
-  const reviews = b.reviews && b.reviews.length
-    ? `<h4>What students said</h4>` + b.reviews.map(r =>
-        `<blockquote class="quote">${esc(r.text)}<cite>${esc(r.student)}, ${esc(r.year)}</cite></blockquote>`).join("")
-    : `<h4>What students said</h4><p style="color:var(--ink-2)">No reviews yet. If you intern here, send us one and we will add it.</p>`;
-
-  return `
-  <article class="entry" id="e-${esc(b.id)}">
-    <button class="entry-btn" aria-expanded="false" aria-controls="p-${esc(b.id)}">
-      <span>
-        <h3 class="entry-name">${esc(b.name)}</h3>
-        <p class="entry-blurb">${esc(b.blurb)}</p>
-      </span>
-      <span class="facts">${esc(b.hours)}<br>${esc(b.address.split(",")[1] || b.address)}</span>
-    </button>
-    <div class="marks">${marks}</div>
-    <div class="panel" id="p-${esc(b.id)}">
-      ${video}
-      <h4>What you would actually do</h4>
-      <p>${esc(b.doing)}</p>
-      <h4>Come in knowing</h4>
-      <ul class="skills">${b.skills.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
-      ${reviews}
-      <h4>Getting in touch</h4>
-      ${contact}
-      <div class="actions">
-        <a class="btn" href="${introLink(b)}">Ask us for an introduction</a>
-        <a class="btn ghost" href="${mapUrl(b.address)}" target="_blank" rel="noopener">See it on a map</a>
-      </div>
-    </div>
-  </article>`;
-}
-
-function render(){
-  const shown = BUSINESSES.filter(matches);
-  const list = $("#list");
-  list.innerHTML = shown.length
-    ? shown.map(entryHTML).join("")
-    : `<div class="empty">Nothing matches those filters yet. Loosen one, or tell us which business you wish was here and we will ask them.</div>`;
-
-  list.querySelectorAll(".entry-btn").forEach(btn => {
-    btn.onclick = () => {
-      const entry = btn.closest(".entry");
-      const open = entry.classList.toggle("open");
-      btn.setAttribute("aria-expanded", open);
-    };
-  });
-
-  $("#count").innerHTML = shown.length === BUSINESSES.length
-    ? `${BUSINESSES.length} places listed. Last updated ${esc(SITE.lastUpdated)}.`
-    : `${shown.length} of ${BUSINESSES.length} places match. <button type="button" id="clearBtn">Clear filters</button>`;
-  const cb = $("#clearBtn");
-  if (cb) cb.onclick = clearFilters;
-}
-
-function clearFilters(){
-  state.q = ""; state.industries.clear(); state.paid = false; state.transit = false; state.season = null;
-  $("#search").value = "";
-  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed","false"));
-  render();
-}
-
-$("#search").addEventListener("input", e => { state.q = e.target.value; render(); });
-
-/* ---- match quiz ---- */
-const QUIZ = [
-  {q:"Which of these sounds least like a chore?", a:[
-    {t:"Talking to people all day", tag:["Recreation","Retail","Food","Nonprofit"]},
-    {t:"Working through numbers or records", tag:["Finance","Tech"]},
-    {t:"Being on your feet, building or fixing", tag:["Trades","Recreation"]},
-    {t:"Helping someone who needs it", tag:["Health","Nonprofit"]}
-  ]},
-  {q:"How much time can you actually give?", a:[
-    {t:"Under 6 hours a week", h:6},
-    {t:"Around 10 hours a week", h:10},
-    {t:"As much as they will give me", h:99}
-  ]},
-  {q:"Do you need it to pay?", a:[
-    {t:"Yes, it has to pay", paid:true},
-    {t:"I would rather it paid", paid:false},
-    {t:"No, I want the experience", paid:false}
-  ]},
-  {q:"How are you getting there?", a:[
-    {t:"Walking, biking, or the bus", transit:true},
-    {t:"I have a car or a ride", transit:false}
-  ]}
-];
-
-function buildQuiz(){
-  $("#quizQs").innerHTML = QUIZ.map((q,i) => `
-    <div class="q">
-      <p>${esc(q.q)}</p>
-      <div class="chips" role="group" aria-label="${esc(q.q)}">
-        ${q.a.map((a,j) => `<button class="chip" type="button" data-q="${i}" data-a="${j}" aria-pressed="false">${esc(a.t)}</button>`).join("")}
-      </div>
-    </div>`).join("");
-  $("#quizQs").querySelectorAll(".chip").forEach(b => {
-    b.onclick = () => {
-      b.parentElement.querySelectorAll(".chip").forEach(o => o.setAttribute("aria-pressed","false"));
-      b.setAttribute("aria-pressed","true");
-    };
-  });
-}
-
-$("#quizGo").onclick = () => {
-  const picked = {};
-  $("#quizQs").querySelectorAll('.chip[aria-pressed="true"]').forEach(b => {
-    picked[b.dataset.q] = QUIZ[b.dataset.q].a[b.dataset.a];
-  });
-  const scored = BUSINESSES.map(b => {
-    let s = 0;
-    const p0 = picked[0], p1 = picked[1], p2 = picked[2], p3 = picked[3];
-    if (p0 && p0.tag.includes(b.industry)) s += 3;
-    if (p1){ const hrs = parseInt(b.hours) || 0; if (hrs <= p1.h) s += 1; }
-    if (p2 && p2.paid && b.paid) s += 2;
-    if (p3 && p3.transit && b.transit) s += 2;
-    return {b, s};
-  }).sort((x,y) => y.s - x.s).filter(x => x.s > 0).slice(0,3);
-
-  const out = $("#quizOut");
-  out.hidden = false;
-  out.innerHTML = scored.length
-    ? `<p style="margin:0">Start with these:</p><ol>${scored.map(x =>
-        `<li><a href="#e-${esc(x.b.id)}">${esc(x.b.name)}</a> — ${esc(x.b.blurb)}</li>`).join("")}</ol>`
-    : `<p style="margin:0">Nothing lines up yet. Answer all four, or browse the full list above.</p>`;
-};
-
-/* ---- project numbers (for your DECA write-up) ---- */
-function buildNumbers(){
-  const total = BUSINESSES.length;
-  const paid = BUSINESSES.filter(b => b.paid).length;
-  const inds = new Set(BUSINESSES.map(b => b.industry)).size;
-  const revs = BUSINESSES.reduce((n,b) => n + (b.reviews ? b.reviews.length : 0), 0);
-  $("#numbers").innerHTML = `
-    <div><b>${total}</b><span>businesses listed</span></div>
-    <div><b>${paid}</b><span>that pay</span></div>
-    <div><b>${inds}</b><span>industries covered</span></div>
-    <div><b>${revs}</b><span>student reviews</span></div>`;
-}
-
-buildChips();
-buildQuiz();
-buildNumbers();
-render();
-
-/* Analytics: paste your tracking snippet right here before you launch.
-   Cloudflare Web Analytics and Plausible are both free-ish and do not use cookies,
-   which keeps you clear of school privacy rules. You need visit numbers for DECA. */
-</script>
-</body>
-</html>
+   3.
