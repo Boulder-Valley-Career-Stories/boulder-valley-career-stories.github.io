@@ -19,7 +19,7 @@ const PEOPLE = [
   {
     id:"amy-youngstrom",
     name:"Amy Youngstrom", role:"Co-owner", org:"Relish Pickleball + Food Hall",
-    image:"relish.jpg",
+    image:"relish.webp",
     transcript:[
       {q:"What got you interested in your profession?", a:"My husband and I decided to open Relish and the primary motivator is that we have lived in this community for a long time and saw a need for an area for people to gather. Bringing people together is very important for us and to be a part of something where friends, family, coworkers and even strangers can gather and hopefully find friendship is amazing."},
       {q:"What is your favorite part of the job?", a:"A really fun part about my role has been to learn about different groups and organizations that exist in our area that I never personally had reason to engage with before or just have never been introduced to. With that comes getting to engage with a lot of different people. Another favorite part of my job is getting to know the people that get to walk through our doors. Whether it's employees to help them find a workspace where they feel known and valued or members who come through on the pickleball side, I get to hear some of their stories and hear why Relish is meaningful to them. In a way, that helps us feel that what we are doing matters to people. So much of the job for me is about the people who come in."},
