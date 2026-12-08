@@ -5,7 +5,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ini = n => n.split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join("").toUpperCase();
 const roleLine = p => p.org ? `${p.role}, ${p.org}` : p.role;
-const SOON = "Interview coming soon.";
+const hasStory = p => p.transcript && p.transcript.length > 0;
 
 document.title = SITE.name;
 $("#mark").innerHTML = esc(SITE.name) + "<span>" + esc(SITE.tagline) + "</span>";
@@ -23,7 +23,7 @@ function cardHTML(p){
     <div class="pbody">
       <h3>${esc(p.name)}</h3>
       <p class="prole">${esc(roleLine(p))}</p>
-      <p class="phook${p.hook ? "" : " soon"}">${esc(p.hook || SOON)}</p>
+      ${hasStory(p) ? "" : `<p class="prole soon" style="margin-top:8px">Interview coming soon.</p>`}
     </div></a>`;
 }
 
@@ -40,6 +40,7 @@ function renderHome(){
       <div class="wheel">
         <div class="pointer"></div>
         <div class="disc" id="disc"></div>
+        <div class="labels" id="labels"></div>
         <button class="hubbtn" id="spin">SPIN</button>
       </div>
       <p class="wheelhint" id="hint">Land on someone you have never heard of.</p>
@@ -51,12 +52,15 @@ function renderHome(){
   $("#grid").innerHTML = PEOPLE.map(cardHTML).join("");
 }
 
-/* ---------- wheel ---------- */
-let spinAngle = 0, wheelSet = [], spinning = false, pool = [];
+/* ---------- wheel ----------
+   The disc turns. The names ride around with their slice but stay
+   horizontal, so they are readable at every moment of the spin. */
+let rotation = 0, wheelSet = [], spinning = false, pool = [];
 
 function buildWheel(){
   wheelSet = PEOPLE.slice(0, 8);
   pool = [];
+  rotation = 0;
   const disc = $("#disc");
   const n = wheelSet.length;
   if (!disc || !n) return;
@@ -64,51 +68,67 @@ function buildWheel(){
   const colors = ["#4B35C4","#6B57DE","#D97A16","#E8973F","#2F7F6E","#3E9B87","#B8386F","#D05A8A"];
   disc.style.background = "conic-gradient(" +
     wheelSet.map((p,i) => `${colors[i % colors.length]} ${i*seg}deg ${(i+1)*seg}deg`).join(",") + ")";
-  drawLabels();
+  $("#labels").innerHTML = wheelSet.map(p =>
+    `<span>${p.name.split(/\s+/).filter(Boolean).map(w => esc(w)).join("<br>")}</span>`).join("");
+  place(0);
 }
 
-/* labels live inside the disc, so they turn with their slice */
-function drawLabels(){
-  const disc = $("#disc");
-  if (!disc || !wheelSet.length) return;
+/* put each name where its slice currently sits, text always upright */
+function place(deg){
+  const wheel = $("#disc");
+  const box = $("#labels");
+  if (!wheel || !box || !wheelSet.length) return;
   const seg = 360 / wheelSet.length;
-  const radius = (disc.clientWidth || 290) * 0.33;
-  disc.innerHTML = wheelSet.map((p,i) => {
-    const a = i*seg + seg/2;
-    const parts = p.name.split(/\s+/).filter(Boolean);
-    const label = parts.map(w => esc(w)).join("<br>");
-    return `<span style="transform:rotate(${a}deg) translate(0,-${radius}px) rotate(${-a}deg) translate(-50%,-50%)">${label}</span>`;
-  }).join("");
+  const radius = (wheel.clientWidth || 290) * 0.33;
+  [...box.children].forEach((el, i) => {
+    const rad = (i*seg + seg/2 + deg - 90) * Math.PI / 180;
+    const x = Math.cos(rad) * radius;
+    const y = Math.sin(rad) * radius;
+    el.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px))`;
+  });
 }
-window.addEventListener("resize", () => { if ($("#disc")) drawLabels(); });
+
+function turn(deg){
+  rotation = deg;
+  $("#disc").style.transform = `rotate(${deg}deg)`;
+  place(deg);
+}
+
+window.addEventListener("resize", () => { if ($("#disc")) place(rotation); });
 
 function spin(){
   const n = wheelSet.length;
   if (!n || spinning) return;
-  const disc = $("#disc"), btn = $("#spin"), hint = $("#hint");
+  const btn = $("#spin"), hint = $("#hint");
   const seg = 360 / n;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* everyone comes up once before anyone repeats */
-  const starting = pool.length === 0;
-  if (starting) pool = wheelSet.map((_, i) => i);
+  if (!pool.length) pool = wheelSet.map((_, i) => i);
   const pick = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
   const seen = n - pool.length;
+
+  const from = rotation;
+  const target = from + 360*4 + (360 - (pick*seg + seg/2)) - (((from % 360) + 360) % 360);
+  const dur = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 4200;
 
   spinning = true;
   btn.disabled = true;
   if (hint) hint.textContent = "Spinning...";
-  spinAngle += 360*4 + (360 - (pick*seg + seg/2)) - (spinAngle % 360);
-  disc.style.transform = `rotate(${spinAngle}deg)`;
 
-  window.setTimeout(() => {
+  const start = performance.now();
+  function frame(now){
+    const t = dur ? Math.min((now - start) / dur, 1) : 1;
+    const eased = 1 - Math.pow(1 - t, 4);
+    turn(from + (target - from) * eased);
+    if (t < 1) return requestAnimationFrame(frame);
     spinning = false;
     btn.disabled = false;
     if (hint) hint.textContent = pool.length
       ? `${seen} of ${n} seen. Spin for someone new.`
-      : `That is everyone. The next spin starts the list over.`;
+      : "That is everyone. The next spin starts the list over.";
     openModal(wheelSet[pick]);
-  }, reduce ? 50 : 4300);
+  }
+  requestAnimationFrame(frame);
 }
 
 /* ---------- popup ---------- */
@@ -127,9 +147,8 @@ function openModal(p){
       <div class="inner">
         <h3>${esc(p.name)}</h3>
         <p class="role">${esc(roleLine(p))}</p>
-        <p class="hook${p.hook ? "" : " soon"}">${esc(p.hook || SOON)}</p>
         <div class="modalbtns">
-          <a class="btn" href="#p-${esc(p.id)}" id="goto">Read their story</a>
+          <a class="btn" href="#p-${esc(p.id)}" id="goto">${hasStory(p) ? "Read the interview" : "Open their page"}</a>
           <button class="btn ghost" id="again">Spin again</button>
         </div>
       </div>
@@ -154,23 +173,10 @@ function renderPerson(id){
       <h1>${esc(p.name)}</h1>
       <p class="role">${esc(p.org ? p.role + " at " + p.org : p.role)}</p>
     </div>
-    <div class="cols">
-      <div class="bodytext">
-        ${p.summary ? `<h2>The job</h2>${p.summary.split("\n\n").map(t => `<p>${esc(t)}</p>`).join("")}` : ""}
-        ${p.advice ? `<blockquote class="pull">${esc(p.advice)}<cite>${esc(p.name)}</cite></blockquote>` : ""}
-        ${p.path && p.path.length ? `<h2>The path</h2>
-        <ul class="route">
-          ${p.path.map(s => `<li><span class="yr">${esc(s.yr)}</span><b>${esc(s.label)}</b><small>${esc(s.detail)}</small></li>`).join("")}
-        </ul>` : ""}
-        ${p.transcript && p.transcript.length ? `<details class="tx">
-          <summary>Read the full interview</summary>
-          ${p.transcript.map(t => `<div class="qa"><b>${esc(t.q)}</b><p>${esc(t.a)}</p></div>`).join("")}
-        </details>` : `<p class="soon">We are writing this interview up now. Check back soon.</p>`}
-      </div>
-      ${(p.required || p.firstStep) ? `<aside class="side">
-        ${p.required ? `<h3>What it takes</h3><p>${esc(p.required)}</p>` : ""}
-        ${p.firstStep ? `<h3>Where to start now</h3><p>${esc(p.firstStep)}</p>` : ""}
-      </aside>` : ""}
+    <div class="interview">
+      ${hasStory(p)
+        ? p.transcript.map(t => `<div class="qa"><h2>${esc(t.q)}</h2><p>${esc(t.a)}</p></div>`).join("")
+        : `<p class="soon">We are writing this interview up now. Check back soon.</p>`}
     </div>
   </main>`;
   window.scrollTo(0,0);
