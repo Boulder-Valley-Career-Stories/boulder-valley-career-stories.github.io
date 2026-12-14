@@ -13,7 +13,7 @@ $("#credit").innerHTML = esc(SITE.credits) +
   ' Contact: <a href="mailto:' + esc(SITE.email) + '">' + esc(SITE.email) + '</a>';
 
 function shot(p, cls){
-  return `<div class="${cls || "shot"}">` +
+  return `<div class="${cls || "shot"}${p.image && p.logo ? " logo" : ""}">` +
     (p.image ? `<img src="${esc(p.image)}" alt="${esc(p.org)}">` : esc(ini(p.name))) + `</div>`;
 }
 
