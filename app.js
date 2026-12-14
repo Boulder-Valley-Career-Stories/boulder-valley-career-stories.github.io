@@ -1,37 +1,197 @@
-  {
-    id:"scott-brasington",
-    name:"Scott Brasington", role:"Roofing contractor and owner", org:"GreenPoint Roofing",
-    image:"greenpoint.png", logo:true,
-    transcript:[
-      {q:"What got you interested in your profession?", a:"By trade, by profession, I'm a roofing contractor. But, more than anything I consider myself an entrepreneur, business owner, and a leader. If you have good business practices, pay attention to your cost of goods, your labor, or your overall profit/loss statements, you can apply those skills to any business if you have good business practices; and I just happen to be in roofing."},
-      {q:"What is your favorite part of the job?", a:"One of the things about being a business owner is that it is never boring. I'm always on the move, I'm always meeting people, my days are never boring and are never slow. That is a great piece of my job. Another great piece of my job is my staff and the people that I work with. I've got great people that I work with and we enjoy each other and consider each other family. It is a really nice aspect of working when you're working with people that you like, you enjoy being around, and that have great relationships with."},
-      {q:"What characteristics do you believe succeed in your profession?", a:"I think in any profession you have to be driven, you have to be motivated, you have to be outgoing. You have to have integrity, care about people, and have compassion. Those are all characteristics that make any business owner successful."},
-      {q:"What is some advice for someone who wants to be a roofing contractor or business owner?", a:"I'm applying this to any business, not just roofing. In any business, the number one rule is surround yourself with great people and have great people around you that can pick up your shortcomings. For example, I am not very good with technology, and I've got guys that work with me that are great with technology. They help bring us into that world and do really well with it. So surround yourself with great people and use the strengths of the people around you to help with your shortcomings. Another really important thing in any business is learn the business. Learn all the aspects of the business. Here's a good example: To me, if you're a free standing restaurant and you're a restaurant owner, you should know how to wash dishes, wait tables, bartend, and all those things before you're the restaurant manager. You can apply that to roofing. You should understand how the shingles go down, how a roof is assembled, and understand all those things. So, no matter what business you are in, you should understand the ins and outs of the business and actually get your hands dirty and do some of those things."},
-      {q:"What is the biggest sacrifice your job requires?", a:"As a business owner, roofing in particular, we are super busy in the summer time. In the summer I work long hours and a lot of days. I put in a lot of hours per week. That can cause less family time or less personal time. It can also be stressful as a business owner because everything falls on you. You have to be accountable for everything in the business; the good, bad, the ugly. That can be stressful and time consuming; but, on the flip side of that, it can also be very, very rewarding. Hard work pays off."}
-    ]
-  },
-  {
-    id:"greg-doan",
-    name:"Greg Doan", role:"Principal", org:"Monarch High School",
-    image:"monarch.jpg",
-    transcript:[
-      {q:"What got you interested in your profession?", a:"I got into education, it was actually my third major in college. I was good at math and science, so I tried engineering. But, it wasn't a good fit. So, when I was in college I tried some different classes and I eventually landed on enjoying learning about history and social studies. I got a degree in secondary education with emphasis in social studies. I would definitely say a big inspiration and connection was I also wanted to coach. Being able to coach things I was good at like cross country and track and then be able to teach and do that as a job was a good fit and combination for my skills."},
-      {q:"What is your favorite part of the job?", a:"Now that I am in administration, I would definitely say I enjoy systems. From the time I was a coach, I enjoyed making systems of training, how to help athletes get better, and lesson planning for a lesson. A principle is basically having control over bigger systems that have more influence in more places. I really enjoy that part of the job."},
-      {q:"What characteristics do you believe succeed in your profession?", a:"I think education in a lot of careers are all about relationships. Knowing that being connected with teachers, students, parents, other communities, and other schools; there's just a huge network of different people that you have to interact with. I think being capable and willing to be a part of all those different relationships is really important."},
-      {q:"What is some advice for someone who wants to be a principal?", a:"I think that it is a recognition that it is an incredibly rewarding career. I think that just working in education in general; whether it's public schools, private schools, or anything else to me is a form as almost community service in a lot of ways. If you're community minded and you're really interested in helping others, it's a great place to get that sense of worth and value out of your job."},
-      {q:"What is the biggest sacrifice your job requires?", a:"I think the biggest sacrifice probably is time. Yes there is a set school day hours, but if you think about it, especially at a high school, on any given week you can have an after school meeting, and there's a football game, and then there's a dance, and there's a play or a musical. Typically, there's at least two if not three events every single week, including weekends. So, there is a time commitment for sure. If you enjoy going to those things it can be enjoyable, but you do miss time with family or personal time when you do that."}
-    ]
-  },
-  {
-    id:"erin-cox",
-    name:"Erin Cox", role:"Photographer and owner", org:"ELC Photography",
-    image:"elc.webp", logo:true,
-    transcript:[
-      {q:"What got you interested in your profession?", a:"I was always curious about photography from a young age. Around the age of 10 is when I got my first camera and it was film. I kept taking pictures of random things, and when I went to high school that is when it became more realistic because we had a dark room and a photo lab. I totally got completely immersed in photography. It was my high school teacher who told me I could do this for a living and that is where the light bulb went off and I realized I can."},
-      {q:"What is your favorite part of the job?", a:"My favorite part is definitely taking all of the photos in the actual photo shoots, being able to connect with all of my clients, and just creating really beautiful photos. The post production work is a lot, but photography is definitely where I can do it all day long. I try to always get things right and true to the scene and lighting on camera so I don't do overedditing."},
-      {q:"What characteristics do you believe succeed in your profession?", a:"Especially being self-employed, you absolutely have to be driven. You have to love what you do. You have to set goals because when you're self employed you have to set realistic goals because you're the one controlling everything. Also having rewards for when you reach some of your goals because you are your biggest advocate and you're the one who is driving the train."},
-      {q:"What is some advice for someone who wants to be a photographer?", a:"If you did want to be a photographer, it's huge. There are so many different areas of photography from portraits, weddings, food, and commercials. I think the biggest thing with photography is definitely having a knowledge and a skillset. You can be self tough, and there are a lot of photographers that are self taught. I went to college and I'm grateful for that. But, a huge part with any profession is being business minded and just learning actual business. That comes with any profession and that's something that I had to figure out a lot."},
-      {q:"What is the biggest sacrifice your job requires?", a:"The biggest sacrifice is time. Specifically spending time with my family in the evenings because that is when the lighting is usually the best. It is hard to manage kids' activities and family time and it can get pretty overwhelming."}
-    ]
+/* ============================================================
+   3. SITE CODE
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ini = n => n.split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join("").toUpperCase();
+const roleLine = p => p.org ? `${p.role}, ${p.org}` : p.role;
+const hasStory = p => p.transcript && p.transcript.length > 0;
+
+document.title = SITE.name;
+$("#mark").innerHTML = esc(SITE.name) + "<span>" + esc(SITE.tagline) + "</span>";
+$("#credit").innerHTML = esc(SITE.credits) +
+  ' Contact: <a href="mailto:' + esc(SITE.email) + '">' + esc(SITE.email) + '</a>';
+
+function shot(p, cls){
+  return `<div class="${cls || "shot"}${p.image && p.logo ? " logo" : ""}">` +
+    (p.image ? `<img src="${esc(p.image)}" alt="${esc(p.org)}">` : esc(ini(p.name))) + `</div>`;
+}
+
+function cardHTML(p){
+  return `<a class="pcard" href="#p-${esc(p.id)}">
+    ${shot(p)}
+    <div class="pbody">
+      <h3>${esc(p.name)}</h3>
+      <p class="prole">${esc(roleLine(p))}</p>
+      ${hasStory(p) ? "" : `<p class="prole soon" style="margin-top:8px">Interview coming soon.</p>`}
+    </div></a>`;
+}
+
+/* ---------- home ---------- */
+function renderHome(){
+  $("#app").innerHTML = `
+  <div class="hero"><div class="wrap"><div class="herogrid">
+    <div>
+      <h1>${esc(SITE.heroTitle)}</h1>
+      <p class="lede">${esc(SITE.heroLede)}</p>
+      <a class="btn" href="#browse">Browse everyone</a>
+    </div>
+    <div class="wheelbox">
+      <div class="wheel">
+        <div class="pointer"></div>
+        <div class="disc" id="disc"></div>
+        <div class="labels" id="labels"></div>
+        <button class="hubbtn" id="spin">SPIN</button>
+      </div>
+      <p class="wheelhint" id="hint">Land on someone you have never heard of.</p>
+    </div>
+  </div></div></div>
+  <main class="wrap" id="browse"><div class="grid" id="grid"></div></main>`;
+
+  buildWheel();
+  $("#grid").innerHTML = PEOPLE.map(cardHTML).join("");
+}
+
+/* ---------- wheel ----------
+   The disc turns. The names ride around with their slice but stay
+   horizontal, so they are readable at every moment of the spin. */
+let rotation = 0, wheelSet = [], spinning = false, pool = [];
+
+function buildWheel(){
+  wheelSet = PEOPLE.slice(0, 8);
+  pool = [];
+  rotation = 0;
+  const disc = $("#disc");
+  const n = wheelSet.length;
+  if (!disc || !n) return;
+  const seg = 360 / n;
+  const colors = ["#4B35C4","#6B57DE","#D97A16","#E8973F","#2F7F6E","#3E9B87","#B8386F","#D05A8A"];
+  disc.style.background = "conic-gradient(" +
+    wheelSet.map((p,i) => `${colors[i % colors.length]} ${i*seg}deg ${(i+1)*seg}deg`).join(",") + ")";
+  $("#labels").innerHTML = wheelSet.map(p =>
+    `<span>${p.name.split(/\s+/).filter(Boolean).map(w => esc(w)).join("<br>")}</span>`).join("");
+  place(0);
+}
+
+/* put each name where its slice currently sits, text always upright */
+function place(deg){
+  const wheel = $("#disc");
+  const box = $("#labels");
+  if (!wheel || !box || !wheelSet.length) return;
+  const seg = 360 / wheelSet.length;
+  const radius = (wheel.clientWidth || 290) * 0.33;
+  [...box.children].forEach((el, i) => {
+    const rad = (i*seg + seg/2 + deg - 90) * Math.PI / 180;
+    const x = Math.cos(rad) * radius;
+    const y = Math.sin(rad) * radius;
+    el.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px))`;
+  });
+}
+
+function turn(deg){
+  rotation = deg;
+  $("#disc").style.transform = `rotate(${deg}deg)`;
+  place(deg);
+}
+
+window.addEventListener("resize", () => { if ($("#disc")) place(rotation); });
+
+function spin(){
+  const n = wheelSet.length;
+  if (!n || spinning) return;
+  const btn = $("#spin"), hint = $("#hint");
+  const seg = 360 / n;
+
+  /* everyone comes up once before anyone repeats */
+  if (!pool.length) pool = wheelSet.map((_, i) => i);
+  const pick = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+  const seen = n - pool.length;
+
+  const from = rotation;
+  const target = from + 360*4 + (360 - (pick*seg + seg/2)) - (((from % 360) + 360) % 360);
+  const dur = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 4200;
+
+  spinning = true;
+  btn.disabled = true;
+  if (hint) hint.textContent = "Spinning...";
+
+  const start = performance.now();
+  function frame(now){
+    const t = dur ? Math.min((now - start) / dur, 1) : 1;
+    const eased = 1 - Math.pow(1 - t, 4);
+    turn(from + (target - from) * eased);
+    if (t < 1) return requestAnimationFrame(frame);
+    spinning = false;
+    btn.disabled = false;
+    if (hint) hint.textContent = pool.length
+      ? `${seen} of ${n} seen. Spin for someone new.`
+      : "That is everyone. The next spin starts the list over.";
+    openModal(wheelSet[pick]);
   }
-];
+  requestAnimationFrame(frame);
+}
+
+/* ---------- popup ---------- */
+function closeModal(){
+  $("#modalhost").innerHTML = "";
+  document.removeEventListener("keydown", onEsc);
+}
+function onEsc(e){ if (e.key === "Escape") closeModal(); }
+
+function openModal(p){
+  $("#modalhost").innerHTML = `
+  <div class="backdrop" id="backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="${esc(p.name)}">
+      <button class="closex" id="closex" aria-label="Close">&times;</button>
+      ${shot(p, "shot")}
+      <div class="inner">
+        <h3>${esc(p.name)}</h3>
+        <p class="role">${esc(roleLine(p))}</p>
+        <div class="modalbtns">
+          <a class="btn" href="#p-${esc(p.id)}" id="goto">${hasStory(p) ? "Read the interview" : "Open their page"}</a>
+          <button class="btn ghost" id="again">Spin again</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  $("#closex").onclick = closeModal;
+  $("#goto").onclick = closeModal;
+  $("#again").onclick = () => { closeModal(); spin(); };
+  $("#backdrop").onclick = e => { if (e.target.id === "backdrop") closeModal(); };
+  document.addEventListener("keydown", onEsc);
+  $("#closex").focus();
+}
+
+/* ---------- one person ---------- */
+function renderPerson(id){
+  const p = PEOPLE.find(x => x.id === id);
+  if (!p) return renderHome();
+  $("#app").innerHTML = `<main class="wrap">
+    <a class="back" href="#">&larr; All stories</a>
+    ${shot(p, "banner")}
+    <div class="phead">
+      <h1>${esc(p.name)}</h1>
+      <p class="role">${esc(p.org ? p.role + " at " + p.org : p.role)}</p>
+    </div>
+    <div class="interview">
+      ${hasStory(p)
+        ? p.transcript.map(t => `<div class="qa"><h2>${esc(t.q)}</h2><p>${esc(t.a)}</p></div>`).join("")
+        : `<p class="soon">We are writing this interview up now. Check back soon.</p>`}
+    </div>
+  </main>`;
+  window.scrollTo(0,0);
+}
+
+/* ---------- router ---------- */
+function route(){
+  const h = location.hash.replace(/^#/, "");
+  closeModal();
+  if (h.startsWith("p-")) return renderPerson(h.slice(2));
+  renderHome();
+  if (h === "browse") document.getElementById("browse").scrollIntoView();
+}
+window.addEventListener("hashchange", route);
+document.addEventListener("click", e => {
+  if (e.target && e.target.id === "spin") spin();
+});
+route();
