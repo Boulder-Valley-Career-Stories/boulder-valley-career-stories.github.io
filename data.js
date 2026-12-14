@@ -4,7 +4,7 @@
 const SITE = {
   name: "Boulder Valley Career Stories",
   tagline: "Interviews by students at Monarch High School",
-  heroTitle: "Nobody's path was a straight line.",
+  heroTitle: "Find your passion.",
   heroLede: "Local people, in their own words, on the work they do and how they got there. Spin the wheel, or browse everyone below.",
   email: "bvsdbusinesses@gmail.com",
   credits: "A Career Development Project by Caleb Govert, Calvin Kwait and Tyler O'Rourke."
@@ -31,21 +31,12 @@ const PEOPLE = [
   {
     id:"terri-ellerington",
     name:"Terri Ellerington", role:"Real estate agent", org:"RE/MAX Elevate",
-    image:"", transcript:[]
+    image:"remax.png", logo:true,
+    transcript:[
+      {q:"What got you interested in your profession?", a:"I had taken a couple of real estate classes in college. When I was 15 years old I had worked at a real estate office as a receptionist during my high school days. Then, I took a job during college to put me through school as a receptionist and real estate assistant. One of my friends was the managing broker, so that's where I got shoed into these little part time jobs. So, I took a couple of classes in college and decided that this was definitely an avenue I was interested in. However I actually took most of my degree in human resource management. When I got out of college I got offered a full time position to run a property management company. I took that, and I really enjoyed it. I learned that I could make more money by buying and selling real estate so I went and immediately got my real estate license and moved into buying and selling real estate."},
+      {q:"What is your favorite part of the job?", a:"Interacting with my buyers and sellers. My absolute favorite is first time buyers because it is such a privilege to walk the journey of people buying their first home together or for themselves. It's so gratifying because they are so excited and they have been waiting to do this. I absolutely love the whole process of buying a home with someone and working with my clients and being able to share the experience with them."},
+      {q:"What characteristics do you believe succeed in your profession?", a:"The most important characteristic is you have to be self motivated. It is a career that has so many facets of flexibility. You need to be detail oriented because you float a lot between showing properties and being personable with people. You also have to facet into contracts and understanding, reading and being knowledgeable in the contracts and everything that comes with that. Also, you need to be empathetic. Buying a house is very scary and one of the largest decisions that people will make. It feels very overwhelming. You have to be empathetic towards them to be able to guide them still. It's about talking people through the process."},
+      {q:"What is some advice for someone who wants to be a real estate agent?", a:"The best thing that you can do is try and find someone to mentor you. When getting into the industry, there isn't necessarily a lot of education behind it. I think that finding a mentor is the best thing that you can do. A mentor means working under someone for a timeframe. Or if you just got into the industry, having someone who can really, really walk you through the process. Also, It often takes about two years to build your clientele and your database. Sometimes during those two years you don't want to think like you're re-inventing the wheel, so I would absolutely make sure you have a mentor, someone who you trust, and someone who can help guide you through it. This is the best advice that I can give someone. It is not just something you can read in a book on how to drum up business, do real estate, read contracts, and do all of those things."},
+      {q:"What is the biggest sacrifice your job requires?", a:"The biggest sacrifice is that I have given up a lot of personal time. In reference to the majority of weekends. There are no real set hours so I don't necessarily go home from work and put it down. Over the years I have set better boundaries. But, I work holidays, weekends, I'v had to work my children's birthdays, and I'm on call frequently. Most people do real estate transactions when they're not working, which is often after hours. Technology has made it so much worse in reference to instant gratification that clients demand of you and instant accessibility to the industry of looking at homes and wanting to see things right away. So, I would say that it is my time with my family, the things that I love, and being on call all the time is probably the biggest sacrifice that I have made over the years."}
+    ]
   },
-  {
-    id:"scott-brasington",
-    name:"Scott Brasington", role:"Roofing contractor and owner", org:"GreenPoint Roofing",
-    image:"", transcript:[]
-  },
-  {
-    id:"greg-doan",
-    name:"Greg Doan", role:"Principal", org:"Monarch High School",
-    image:"", transcript:[]
-  },
-  {
-    id:"erin-cox",
-    name:"Erin Cox", role:"Photographer and owner", org:"ELC Photography",
-    image:"", transcript:[]
-  }
-];
