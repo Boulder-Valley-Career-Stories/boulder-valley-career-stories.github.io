@@ -175,7 +175,7 @@ function renderPerson(id){
     </div>
     <div class="interview">
       ${hasStory(p)
-        ? p.transcript.map(t => `<div class="qa"><h2>${esc(t.q)}</h2><p>${esc(t.a)}</p></div>`).join("")
+                ? p.transcript.map(t => `<div class="qa"><h2>${esc(t.q)}</h2>${t.a.split("\n\n").map(x => `<p>${esc(x)}</p>`).join("")}</div>`).join("")
         : `<p class="soon">We are writing this interview up now. Check back soon.</p>`}
     </div>
   </main>`;
